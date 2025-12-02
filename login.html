@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In – GIS Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            /* Tree background image */
+            background: url("{{ url_for('static', filename='tree.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .card {
+            background: #ffffffdd;
+            padding: 24px 26px;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.35);
+            width: 320px;
+            backdrop-filter: blur(4px);
+        }
+        h2 {
+            margin: 0 0 6px 0;
+            font-size: 20px;
+            color: #111827;
+        }
+        p {
+            margin: 0 0 14px 0;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 4px;
+            color: #374151;
+        }
+        input {
+            width: 100%;
+            padding: 8px 9px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 9px;
+            border-radius: 8px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        .error {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #b91c1c;
+        }
+        a {
+            display: block;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Sign In</h2>
+    <p>Use your registered phone number and password to access the GIS dashboard.</p>
+
+    <form method="post">
+        <label>Phone (10 digits)</label>
+        <input type="text" name="phone" value="{{ phone }}" placeholder="e.g. 9876543210">
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Your password">
+
+        <button type="submit">Sign In</button>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+    </form>
+
+    <a href="{{ url_for('signup') }}">Don't have an account? Sign up</a>
+</div>
+</body>
+</html>
